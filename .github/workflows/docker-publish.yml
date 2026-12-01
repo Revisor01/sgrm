@@ -26,7 +26,7 @@ permissions:
 
 jobs:
   image:
-    uses: Revisor01/workflows/.github/workflows/docker-image.yml@3ec878449b89e1a69714b87381cb8effd7075fef # 1.5.1
+    uses: Revisor01/workflows/.github/workflows/docker-image.yml@20bd05cfcd9ba14fcc96912d0830ddf1d260252f # 1.5.2
     permissions:
       contents: read
       packages: write
@@ -72,6 +72,6 @@ jobs:
   deploy:
     needs: image
     if: github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || inputs.deploy_to_portainer)
-    uses: Revisor01/workflows/.github/workflows/portainer-deploy.yml@3ec878449b89e1a69714b87381cb8effd7075fef # 1.5.1
+    uses: Revisor01/workflows/.github/workflows/portainer-deploy.yml@20bd05cfcd9ba14fcc96912d0830ddf1d260252f # 1.5.2
     secrets:
       webhook: ${{ secrets.PORTAINER_WEBHOOK_URL }}
